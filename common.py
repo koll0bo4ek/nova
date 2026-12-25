@@ -17,7 +17,11 @@ APP = "Nova"
 HERE = Path(__file__).resolve().parent
 # Папка с данными (закладки, история, пароли, cookies). Для тестов её можно
 # подменить переменной окружения NOVA_DATA.
-DATA = Path(os.environ.get("NOVA_DATA", HERE / "data"))
+FROZEN = getattr(sys, "frozen", False)          # запущена собранная Nova.exe
+# У .exe данные лежат в профиле пользователя: тогда обновление программы
+# (замена её папки) не стирает закладки и пароли.
+DEFAULT_DATA = Path(os.environ["LOCALAPPDATA"]) / APP if FROZEN else HERE / "data"
+DATA = Path(os.environ.get("NOVA_DATA", DEFAULT_DATA))
 ICON_FILE = HERE / "assets" / "nova.png"
 
 ACCENT = "#3d8bff"           # голубой, как в логотипе

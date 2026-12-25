@@ -180,7 +180,9 @@ class FilterLists(QObject):
         self.process = QProcess(self)
         self.process.finished.connect(self.on_built)
         self.process.errorOccurred.connect(lambda e: self.on_built(1))
-        self.process.start(sys.executable, [str(HERE / "blocker_build.py"), str(ENGINE_FILE), *files])
+        # В .exe интерпретатора нет: Nova запускает саму себя в режиме сборщика
+        script = "--build-blocklist" if getattr(sys, "frozen", False) else str(HERE / "blocker_build.py")
+        self.process.start(sys.executable, [script, str(ENGINE_FILE), *files])
 
     def on_built(self, code, *_):
         if self.process is None or sip.isdeleted(self.process):     # браузер закрывается

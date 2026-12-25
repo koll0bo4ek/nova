@@ -457,6 +457,11 @@ def log_error(kind, value, tb):
 
 
 def main():
+    if sys.argv[1:2] == ["--build-blocklist"]:      # так вызывает себя Nova.exe
+        import blocker_build
+        del sys.argv[1]
+        blocker_build.main()
+        return
     sys.excepthook = log_error
     # Флаги Chromium нужно задать до создания приложения
     flags = os.environ.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
