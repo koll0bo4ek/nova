@@ -1,0 +1,19 @@
+
+data/
+
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Журналы и базы данных
+*.log
+*.sqlite
+*.db
+
+
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
